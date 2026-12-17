@@ -1,0 +1,60 @@
+{
+  "id": "tracking",
+  "name": "Rozjechany tracking",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "tracking-rackProgram-0",
+            "type": "composite",
+            "enabled": true,
+            "params": {
+              "syncError": 0.15,
+              "verticalShift": 0.035,
+              "burstPhase": 13,
+              "chromaDelay": 19,
+              "saturation": 0.82,
+              "syncRecovery": 0.28,
+              "leakage": 0.18,
+              "speed": 8
+            },
+            "modulation": {
+              "syncError": {
+                "source": "lfo.lfo1",
+                "depth": 0.14
+              },
+              "burstPhase": {
+                "source": "lfo.lfo2",
+                "depth": 0.12
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

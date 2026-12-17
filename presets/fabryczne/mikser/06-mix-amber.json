@@ -1,0 +1,81 @@
+{
+  "id": "mix-amber",
+  "name": "Rozmyty bursztyn",
+  "scope": "mixer",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "mixer",
+    "modules": {
+      "kanalA": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 28,
+          "saturation": 0.45,
+          "contrast": 1.15,
+          "black": 0.025
+        }
+      },
+      "kanalB": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": -45,
+          "saturation": 0.72,
+          "contrast": 0.95,
+          "black": 0.035
+        }
+      },
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.69,
+          "gain": 0.99,
+          "zoom": 1.005,
+          "rotation": 0,
+          "shiftX": 0.009,
+          "shiftY": 0,
+          "hueStep": -0.8,
+          "black": 0,
+          "blur": 17,
+          "amount": 0,
+          "threshold": 0.4,
+          "softness": 0.04,
+          "resonance": 0.22,
+          "chroma1H": 0.85,
+          "burst": 3,
+          "rate": 0.12,
+          "hueDepth": 6,
+          "resonanceDepth": 0.22,
+          "returnTap": "mixer",
+          "eraseSource": 0,
+          "cvSource": "osc",
+          "speed": 0.25,
+          "divider": 1
+        }
+      },
+      "mikser": {
+        "type": "mikser",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "crossfade": 50,
+          "mask": "none",
+          "size": 0.38,
+          "softness": 0.035,
+          "invert": false,
+          "x": 0,
+          "y": 0,
+          "stripes": 8,
+          "speed": 0.4
+        }
+      }
+    }
+  }
+}

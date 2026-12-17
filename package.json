@@ -1,0 +1,19 @@
+{
+  "name": "poswiata",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "presets": "node tools/presets.cjs",
+    "test:mutacje": "node tests/mutacje.cjs",
+    "test:odniesienie": "node tests/odniesienie.cjs",
+    "test": "node tests/all.cjs",
+    "test:wariacje": "node tests/wariacje.cjs",
+    "serve": "node tools/serve.cjs",
+    "test:trasa": "node tests/trasa.cjs",
+    "test:mikser": "node tests/presety-miksera.cjs",
+    "test:gpu": "node tests/plansze.cjs",
+    "test:szum": "node tests/szum.cjs",
+    "test:obciazenie": "node tests/obciazenie.cjs"
+  },
+  "devDependencies": { "playwright-core": "1.62.1" }
+}

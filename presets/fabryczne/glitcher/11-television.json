@@ -1,0 +1,77 @@
+{
+  "id": "television",
+  "name": "Stary monitor TV",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "television-rackA-0",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": -12,
+              "saturation": 0.78,
+              "contrast": 1.2,
+              "brightness": -0.02
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "television-rackProgram-0",
+            "type": "analog",
+            "enabled": true,
+            "params": {
+              "jitter": 0.027,
+              "grain": 0.09,
+              "scanlines": 0.39,
+              "bandHeight": 3
+            },
+            "modulation": {}
+          },
+          {
+            "id": "television-rackProgram-1",
+            "type": "enhancer",
+            "enabled": true,
+            "params": {
+              "gain": 1.22,
+              "black": -0.01,
+              "resonance": 0.62,
+              "spacing": 2.4,
+              "fold": 0.08,
+              "threshold": 0.83,
+              "leakage": 0.25,
+              "mix": 0.79,
+              "invert": 0
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

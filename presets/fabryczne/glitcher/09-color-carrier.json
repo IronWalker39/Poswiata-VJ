@@ -1,0 +1,82 @@
+{
+  "id": "colorCarrier",
+  "name": "Tęcza z luminancji",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "colorCarrier-rackA-0",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": 0,
+              "saturation": 0,
+              "contrast": 1.08,
+              "brightness": 0
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "colorCarrier-rackProgram-0",
+            "type": "injection",
+            "enabled": true,
+            "params": {
+              "frequency": 15636,
+              "amplitude": 0.22,
+              "phase": 30,
+              "drift": 0.055,
+              "waveform": 0,
+              "luma": 0.18,
+              "chroma": 0.92,
+              "sync": 0.03,
+              "standard": 0
+            },
+            "modulation": {}
+          },
+          {
+            "id": "colorCarrier-rackProgram-1",
+            "type": "enhancer",
+            "enabled": true,
+            "params": {
+              "gain": 1.05,
+              "black": 0,
+              "resonance": 0.69,
+              "spacing": 3,
+              "fold": 0,
+              "threshold": 0.95,
+              "leakage": 0.76,
+              "mix": 0.68,
+              "invert": 0
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

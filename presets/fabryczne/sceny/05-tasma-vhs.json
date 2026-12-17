@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "id": "factory-scene-tasma-vhs",
+  "kind": "scene",
+  "name": "Taśma VHS",
+  "created": "2026-12-14T00:00:00.000Z",
+  "updated": "2026-12-14T00:00:00.000Z",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "full",
+    "signal": {
+      "profile": "vhs"
+    },
+    "route": "serial",
+    "modules": {
+      "zrodloA": {
+        "type": "zrodlo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "source": "shapes",
+          "generator": "tunnel",
+          "overlay": false,
+          "hue": 76,
+          "speed": 1,
+          "scale": 1,
+          "angle": 0,
+          "sides": 6
+        },
+        "layers": [
+          {
+            "type": "circle",
+            "x": -0.09,
+            "y": 0,
+            "size": 0.6,
+            "aspect": 1,
+            "angle": 0,
+            "spin": 0,
+            "pulse": 0,
+            "alpha": 1,
+            "color": "#e5ccb0",
+            "visible": true,
+            "motion": "off",
+            "travelX": 0.16,
+            "travelY": 0.11,
+            "breathe": 0,
+            "tilt": 0,
+            "rate": 0.12
+          }
+        ]
+      },
+      "zrodloB": {
+        "type": "zrodlo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "source": "shapes",
+          "generator": "rings",
+          "overlay": false,
+          "hue": 329,
+          "speed": 1,
+          "scale": 1,
+          "angle": 0,
+          "sides": 6
+        },
+        "layers": [
+          {
+            "type": "bar",
+            "x": 0.08,
+            "y": 0,
+            "size": 0.78,
+            "aspect": 1.65,
+            "angle": -22,
+            "spin": 0,
+            "pulse": 0,
+            "alpha": 1,
+            "color": "#b1463f",
+            "visible": true,
+            "motion": "off",
+            "travelX": 0.16,
+            "travelY": 0.11,
+            "breathe": 0,
+            "tilt": 0,
+            "rate": 0.12
+          }
+        ]
+      },
+      "audio": {
+        "type": "audio",
+        "version": 1,
+        "enabled": true,
+        "params": {}
+      },
+      "lfo": {
+        "type": "lfo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "rate1": 0.2,
+          "phase1": 0,
+          "gain1": 100,
+          "shape1": "sine",
+          "rate2": 0.73,
+          "phase2": 0,
+          "gain2": 100,
+          "shape2": "sine"
+        }
+      },
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "a8d47a9b-3949-40fa-8e80-b1b4b35d1ea5",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": -9,
+              "saturation": 0.7,
+              "contrast": 1.18,
+              "brightness": -0.03
+            },
+            "modulation": {}
+          },
+          {
+            "id": "90551a42-96a2-47eb-a767-a068d97816e6",
+            "type": "rgb",
+            "enabled": true,
+            "params": {
+              "shiftX": 0.016,
+              "shiftY": 0.002
+            },
+            "modulation": {}
+          },
+          {
+            "id": "34741e4f-b9c1-4b4e-9f1b-d6df448d47a7",
+            "type": "analog",
+            "enabled": true,
+            "params": {
+              "jitter": 0.055,
+              "grain": 0.12,
+              "scanlines": 0.43,
+              "bandHeight": 13
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "kanalA": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": -12,
+          "saturation": 0.82,
+          "contrast": 1.08,
+          "black": -0.02
+        }
+      },
+      "kanalB": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 18,
+          "saturation": 1.2,
+          "contrast": 0.95,
+          "black": 0.01
+        }
+      },
+      "mikser": {
+        "type": "mikser",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "glitch": 15,
+          "scan": 34,
+          "crossfade": 50,
+          "blend": "fade",
+          "mask": "none",
+          "invert": false,
+          "size": 0.38,
+          "softness": 0.035,
+          "x": 0,
+          "y": 0,
+          "stripes": 8,
+          "speed": 0.4
+        }
+      },
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.72,
+          "gain": 0.99,
+          "zoom": 1.009,
+          "rotation": -0.15,
+          "shiftX": 0.007,
+          "shiftY": 0.004,
+          "hueStep": 1.2,
+          "black": -0.002,
+          "blur": 9.5,
+          "amount": 0,
+          "threshold": 0.4,
+          "softness": 0.04,
+          "resonance": 0.15,
+          "chroma1H": 0.55,
+          "burst": 6,
+          "rate": 0.16,
+          "hueDepth": 4,
+          "resonanceDepth": 0.24,
+          "returnTap": "mixer",
+          "eraseSource": 0,
+          "cvSource": "off",
+          "speed": 0.45,
+          "divider": 1
+        }
+      },
+      "profil": {
+        "type": "profilWyjscia",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "profile": "vhs",
+          "lumaBlur": 2.4,
+          "chromaBlur": 10.5,
+          "chromaDelay": 5.2,
+          "leakage": 0.33,
+          "noise": 0.033,
+          "tracking": 0.013,
+          "scanlines": 0.25,
+          "black": 0.038,
+          "saturation": 0.74
+        }
+      },
+      "wyjscie": {
+        "type": "wyjscie",
+        "version": 1,
+        "enabled": true,
+        "params": {}
+      }
+    },
+    "tags": [
+      "taśma",
+      "VHS",
+      "szereg"
+    ],
+    "notes": "Mikser „Rozbieg taśmy” i receptura „Taśma VHS” na trasie szeregowej, profil VHS."
+  }
+}

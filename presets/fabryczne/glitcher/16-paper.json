@@ -1,0 +1,87 @@
+{
+  "id": "paper",
+  "name": "Papierowe wycinanki · LFO",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "paper-rackA-0",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": 22,
+              "saturation": 0.58,
+              "contrast": 1.2,
+              "brightness": 0.03
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "paper-rackB-0",
+            "type": "poster",
+            "enabled": true,
+            "params": {
+              "levels": 7,
+              "solarization": 0.07,
+              "threshold": 0.62
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "paper-rackProgram-0",
+            "type": "wipe",
+            "enabled": true,
+            "params": {
+              "level": 0.9,
+              "size": 0.4,
+              "softness": 0.024,
+              "pattern": 2,
+              "x": 0,
+              "y": 0,
+              "rotation": -20,
+              "stripes": 6,
+              "source": 1,
+              "invert": 0
+            },
+            "modulation": {
+              "x": {
+                "source": "lfo.lfo1",
+                "depth": 0.16
+              },
+              "rotation": {
+                "source": "lfo.lfo2",
+                "depth": 0.09
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

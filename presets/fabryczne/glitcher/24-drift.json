@@ -1,0 +1,73 @@
+{
+  "id": "drift",
+  "name": "Powolny dryf sygnału",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "drift-rackProgram-0",
+            "type": "composite",
+            "enabled": true,
+            "params": {
+              "syncError": 0.018,
+              "verticalShift": -0.025,
+              "burstPhase": -7,
+              "chromaDelay": 7,
+              "saturation": 0.93,
+              "syncRecovery": 0.66,
+              "leakage": 0.22,
+              "speed": 5
+            },
+            "modulation": {}
+          },
+          {
+            "id": "drift-rackProgram-1",
+            "type": "feedback",
+            "enabled": true,
+            "params": {
+              "amount": 0.62,
+              "decay": 0.92,
+              "zoom": 1.004,
+              "rotation": 0.3,
+              "shiftX": -0.005,
+              "shiftY": 0.006,
+              "hueStep": 1.7,
+              "addition": 0.17,
+              "black": 0,
+              "contrast": 1,
+              "saturation": 1,
+              "traceThreshold": 0,
+              "speed": 0.5,
+              "divider": 1
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

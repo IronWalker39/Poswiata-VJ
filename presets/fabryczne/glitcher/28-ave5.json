@@ -1,0 +1,83 @@
+{
+  "id": "ave5",
+  "name": "AVE5 · wipe z LFO i basem",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "ave5-rackB-0",
+            "type": "composite",
+            "enabled": true,
+            "params": {
+              "syncError": 0.079,
+              "verticalShift": 0,
+              "burstPhase": -22,
+              "chromaDelay": 16,
+              "saturation": 1.32,
+              "syncRecovery": 0.82,
+              "leakage": 0.18,
+              "speed": 8
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "ave5-rackProgram-0",
+            "type": "wipe",
+            "enabled": true,
+            "params": {
+              "level": 1,
+              "size": 0.35,
+              "softness": 0.03,
+              "pattern": 1,
+              "x": 0,
+              "y": 0,
+              "rotation": 0,
+              "stripes": 6,
+              "source": 1,
+              "invert": 0
+            },
+            "modulation": {
+              "size": {
+                "source": "audio.bass",
+                "depth": 0.38
+              },
+              "x": {
+                "source": "lfo.lfo1",
+                "depth": 0.19
+              },
+              "y": {
+                "source": "lfo.lfo2",
+                "depth": 0.13
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

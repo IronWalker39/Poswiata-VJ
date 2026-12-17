@@ -1,0 +1,93 @@
+{
+  "id": "prism",
+  "name": "Pryzmat",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "prism-rackA-0",
+            "type": "kaleido",
+            "enabled": true,
+            "params": {
+              "segments": 7,
+              "phase": 10,
+              "zoom": 1.3
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "prism-rackB-0",
+            "type": "mirror",
+            "enabled": true,
+            "params": {
+              "tilesX": 3,
+              "tilesY": 2,
+              "phaseX": 0.15,
+              "phaseY": 0
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "prism-rackProgram-0",
+            "type": "displace",
+            "enabled": true,
+            "params": {
+              "shiftX": 0.035,
+              "shiftY": 0.06,
+              "source": 1
+            },
+            "modulation": {}
+          },
+          {
+            "id": "prism-rackProgram-1",
+            "type": "rgb",
+            "enabled": true,
+            "params": {
+              "shiftX": 0.019,
+              "shiftY": -0.004
+            },
+            "modulation": {}
+          },
+          {
+            "id": "prism-rackProgram-2",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": 50,
+              "saturation": 1.4,
+              "contrast": 1.15,
+              "brightness": 0
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

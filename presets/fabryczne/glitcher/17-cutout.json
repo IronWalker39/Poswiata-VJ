@@ -1,0 +1,84 @@
+{
+  "id": "cutout",
+  "name": "Kolorowa sylweta · LFO",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "cutout-rackA-0",
+            "type": "edge",
+            "enabled": true,
+            "params": {
+              "intensity": 1.2,
+              "radius": 2,
+              "mix": 0.35
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "cutout-rackB-0",
+            "type": "transform",
+            "enabled": true,
+            "params": {
+              "zoom": 1.15,
+              "rotation": 5,
+              "x": 0,
+              "y": 0
+            },
+            "modulation": {
+              "rotation": {
+                "source": "lfo.lfo2",
+                "depth": 0.09
+              }
+            }
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "cutout-rackProgram-0",
+            "type": "keyer",
+            "enabled": true,
+            "params": {
+              "level": 0.8,
+              "threshold": 0.33,
+              "softness": 0.04,
+              "invert": 0,
+              "source": 1,
+              "fill": 2,
+              "hue": 32,
+              "saturation": 0.72,
+              "brightness": 0.9,
+              "mode": 0,
+              "keyHue": 120
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

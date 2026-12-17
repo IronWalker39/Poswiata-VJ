@@ -1,0 +1,284 @@
+{
+  "schemaVersion": 1,
+  "id": "factory-scene-puls-basu",
+  "kind": "scene",
+  "name": "Puls basu",
+  "created": "2026-12-14T00:00:00.000Z",
+  "updated": "2026-12-14T00:00:00.000Z",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "full",
+    "signal": {
+      "profile": "pal"
+    },
+    "route": "serial",
+    "modules": {
+      "zrodloA": {
+        "type": "zrodlo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "source": "shapes",
+          "generator": "tunnel",
+          "overlay": false,
+          "hue": 76,
+          "speed": 1,
+          "scale": 1,
+          "angle": 0,
+          "sides": 6
+        },
+        "layers": [
+          {
+            "type": "circle",
+            "x": -0.09,
+            "y": 0,
+            "size": 0.6,
+            "aspect": 1,
+            "angle": 0,
+            "spin": 0,
+            "pulse": 0,
+            "alpha": 1,
+            "color": "#e5ccb0",
+            "visible": true,
+            "motion": "off",
+            "travelX": 0.16,
+            "travelY": 0.11,
+            "breathe": 0,
+            "tilt": 0,
+            "rate": 0.12
+          }
+        ]
+      },
+      "zrodloB": {
+        "type": "zrodlo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "source": "shapes",
+          "generator": "rings",
+          "overlay": false,
+          "hue": 329,
+          "speed": 1,
+          "scale": 1,
+          "angle": 0,
+          "sides": 6
+        },
+        "layers": [
+          {
+            "type": "bar",
+            "x": 0.08,
+            "y": 0,
+            "size": 0.78,
+            "aspect": 1.65,
+            "angle": -22,
+            "spin": 0,
+            "pulse": 0,
+            "alpha": 1,
+            "color": "#b1463f",
+            "visible": true,
+            "motion": "off",
+            "travelX": 0.16,
+            "travelY": 0.11,
+            "breathe": 0,
+            "tilt": 0,
+            "rate": 0.12
+          }
+        ]
+      },
+      "audio": {
+        "type": "audio",
+        "version": 1,
+        "enabled": true,
+        "params": {}
+      },
+      "lfo": {
+        "type": "lfo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "rate1": 0.2,
+          "phase1": 0,
+          "gain1": 100,
+          "shape1": "sine",
+          "rate2": 0.73,
+          "phase2": 0,
+          "gain2": 100,
+          "shape2": "sine"
+        }
+      },
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "7c009e20-af0e-4a82-80ca-df812146860b",
+            "type": "transform",
+            "enabled": true,
+            "params": {
+              "zoom": 1,
+              "rotation": 0,
+              "x": 0,
+              "y": 0
+            },
+            "modulation": {
+              "zoom": {
+                "source": "audio.bass",
+                "depth": 0.28
+              }
+            }
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "1611f8a3-4597-444b-9648-cfc5d71fd81b",
+            "type": "wave",
+            "enabled": true,
+            "params": {
+              "waveX": 0.012,
+              "waveY": 0,
+              "frequency": 6,
+              "speed": 2
+            },
+            "modulation": {
+              "waveX": {
+                "source": "audio.bass",
+                "depth": 0.25
+              }
+            }
+          },
+          {
+            "id": "d8036a92-6f6c-441c-9fe5-29da970a6fa4",
+            "type": "rgb",
+            "enabled": true,
+            "params": {
+              "shiftX": 0.006,
+              "shiftY": 0
+            },
+            "modulation": {
+              "shiftY": {
+                "source": "audio.treble",
+                "depth": 0.18
+              }
+            }
+          }
+        ]
+      },
+      "kanalA": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1,
+          "contrast": 1,
+          "black": 0
+        }
+      },
+      "kanalB": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1,
+          "contrast": 1,
+          "black": 0
+        }
+      },
+      "mikser": {
+        "type": "mikser",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "glitch": 15,
+          "scan": 34,
+          "crossfade": 62,
+          "blend": "fade",
+          "mask": "diamond",
+          "invert": false,
+          "size": 0.38,
+          "softness": 0.035,
+          "x": 0,
+          "y": 0,
+          "stripes": 8,
+          "speed": 0.4
+        }
+      },
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.78,
+          "gain": 1.08,
+          "zoom": 0.993,
+          "rotation": -0.7,
+          "shiftX": 0.004,
+          "shiftY": 0,
+          "hueStep": -2.5,
+          "black": 0,
+          "blur": 3.8,
+          "amount": 0.82,
+          "threshold": 0.33,
+          "softness": 0.06,
+          "resonance": 0.26,
+          "chroma1H": 0.18,
+          "burst": 3,
+          "rate": 0.24,
+          "hueDepth": 14,
+          "resonanceDepth": 0.55,
+          "returnTap": "mixer",
+          "eraseSource": 2,
+          "cvSource": "bass",
+          "speed": 0.25,
+          "divider": 1
+        }
+      },
+      "profil": {
+        "type": "profilWyjscia",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "profile": "pal",
+          "lumaBlur": 1.2,
+          "chromaBlur": 4,
+          "chromaDelay": 1.8,
+          "leakage": 0.14,
+          "noise": 0.011,
+          "tracking": 0.001,
+          "scanlines": 0.14,
+          "black": 0.025,
+          "saturation": 0.86
+        }
+      },
+      "wyjscie": {
+        "type": "wyjscie",
+        "version": 1,
+        "enabled": true,
+        "params": {}
+      }
+    },
+    "tags": [
+      "audio",
+      "bas",
+      "szereg"
+    ],
+    "notes": "Mikser „Bas wycina ślad” i receptura „Puls basu”. Ożywa z mikrofonem lub wejściem audio."
+  }
+}

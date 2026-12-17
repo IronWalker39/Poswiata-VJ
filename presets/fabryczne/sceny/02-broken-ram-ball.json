@@ -1,0 +1,324 @@
+{
+  "schemaVersion": 1,
+  "id": "factory-scene-broken-ram-ball",
+  "kind": "scene",
+  "name": "Broken RAM Ball",
+  "created": "2026-12-14T00:00:00.000Z",
+  "updated": "2026-12-14T00:00:00.000Z",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "full",
+    "signal": {
+      "profile": "ntsc"
+    },
+    "route": "serial",
+    "modules": {
+      "zrodloA": {
+        "type": "zrodlo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "source": "shapes",
+          "generator": "tunnel",
+          "overlay": false,
+          "hue": 76,
+          "speed": 1,
+          "scale": 1,
+          "angle": 0,
+          "sides": 6
+        },
+        "layers": [
+          {
+            "type": "circle",
+            "x": -0.09,
+            "y": 0,
+            "size": 0.6,
+            "aspect": 1,
+            "angle": 0,
+            "spin": 0,
+            "pulse": 0,
+            "alpha": 1,
+            "color": "#e5ccb0",
+            "visible": true,
+            "motion": "orbit",
+            "travelX": 0.16,
+            "travelY": 0.11,
+            "breathe": 0,
+            "tilt": 0,
+            "rate": 0.34
+          }
+        ]
+      },
+      "zrodloB": {
+        "type": "zrodlo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "source": "shapes",
+          "generator": "rings",
+          "overlay": false,
+          "hue": 329,
+          "speed": 1,
+          "scale": 1,
+          "angle": 0,
+          "sides": 6
+        },
+        "layers": [
+          {
+            "type": "bar",
+            "x": 0.08,
+            "y": 0,
+            "size": 0.78,
+            "aspect": 1.65,
+            "angle": -22,
+            "spin": 0,
+            "pulse": 0,
+            "alpha": 1,
+            "color": "#b1463f",
+            "visible": true,
+            "motion": "off",
+            "travelX": 0.16,
+            "travelY": 0.11,
+            "breathe": 0,
+            "tilt": 0,
+            "rate": 0.12
+          }
+        ]
+      },
+      "audio": {
+        "type": "audio",
+        "version": 1,
+        "enabled": true,
+        "params": {}
+      },
+      "lfo": {
+        "type": "lfo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "rate1": 0.01,
+          "phase1": 0,
+          "gain1": 100,
+          "shape1": "sine",
+          "rate2": 0.33,
+          "phase2": 0,
+          "gain2": 100,
+          "shape2": "sine"
+        }
+      },
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "d86533a7-ffe3-41ae-a31a-f9efcb4b3b2f",
+            "type": "kaleido",
+            "enabled": true,
+            "params": {
+              "segments": 8,
+              "phase": -106,
+              "zoom": 0.95
+            },
+            "modulation": {}
+          },
+          {
+            "id": "1608235d-56f0-4f1a-b804-e4c151dce620",
+            "type": "ram",
+            "enabled": true,
+            "params": {
+              "mix": 0.66,
+              "coverage": 0.26,
+              "addressXor": 41486,
+              "lumaXor": 174,
+              "cbXor": 110,
+              "crXor": 80,
+              "blockSize": 9,
+              "writeRate": 11,
+              "freeze": 0,
+              "randomRate": 22
+            },
+            "modulation": {}
+          },
+          {
+            "id": "6e3641e2-8d40-4cee-a3aa-9dd8c97413b2",
+            "type": "injection",
+            "enabled": true,
+            "params": {
+              "frequency": 15807,
+              "amplitude": 0.48,
+              "phase": 27,
+              "drift": 7.83,
+              "waveform": 1,
+              "luma": 0.53,
+              "chroma": 0.08,
+              "sync": 0.14,
+              "standard": 1
+            },
+            "modulation": {
+              "luma": {
+                "source": "audio.bass",
+                "depth": 0.29
+              }
+            }
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "359219fd-1986-481b-98de-75568bcdf706",
+            "type": "displace",
+            "enabled": true,
+            "params": {
+              "shiftX": 0.373,
+              "shiftY": 0.151,
+              "source": 1
+            },
+            "modulation": {
+              "shiftY": {
+                "source": "audio.treble",
+                "depth": -0.02
+              },
+              "source": {
+                "source": "lfo.lfo1",
+                "depth": -0.38
+              }
+            }
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "32d36c94-764d-4aa0-9c30-b7caa76f0897",
+            "type": "edge",
+            "enabled": true,
+            "params": {
+              "intensity": 8,
+              "radius": 1,
+              "mix": 0.69
+            },
+            "modulation": {
+              "radius": {
+                "source": "audio.mid",
+                "depth": -0.33
+              }
+            }
+          }
+        ]
+      },
+      "kanalA": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1.31,
+          "contrast": 1.44,
+          "black": -0.09
+        }
+      },
+      "kanalB": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1.05,
+          "contrast": 1.7,
+          "black": -0.16
+        }
+      },
+      "mikser": {
+        "type": "mikser",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "glitch": 15,
+          "scan": 34,
+          "crossfade": 50,
+          "blend": "fade",
+          "mask": "luma",
+          "invert": true,
+          "size": 0.235,
+          "softness": 0.276,
+          "x": 0,
+          "y": 0,
+          "stripes": 8,
+          "speed": 0.4
+        }
+      },
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.79,
+          "gain": 1.17,
+          "zoom": 1.00986103,
+          "rotation": 0.809029888,
+          "shiftX": -6.9453e-05,
+          "shiftY": 0,
+          "hueStep": 2.8,
+          "black": -0.038,
+          "blur": 0,
+          "amount": 0,
+          "threshold": 0.4,
+          "softness": 0.04,
+          "resonance": 0.5,
+          "chroma1H": 0.6,
+          "burst": 12.8,
+          "rate": 1.8,
+          "hueDepth": 4,
+          "resonanceDepth": 0.24,
+          "returnTap": "mixer",
+          "eraseSource": 0,
+          "cvSource": "osc",
+          "speed": 0.46,
+          "divider": 1
+        }
+      },
+      "profil": {
+        "type": "profilWyjscia",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "profile": "ntsc",
+          "lumaBlur": 1.5,
+          "chromaBlur": 11.9,
+          "chromaDelay": 12.4,
+          "leakage": 0.18,
+          "noise": 0.106,
+          "tracking": 0.002,
+          "scanlines": 0.35,
+          "black": 0.025,
+          "saturation": 0.82
+        }
+      },
+      "wyjscie": {
+        "type": "wyjscie",
+        "version": 1,
+        "enabled": true,
+        "params": {}
+      }
+    },
+    "tags": [
+      "autorskie",
+      "RAM",
+      "szereg",
+      "NTSC"
+    ],
+    "notes": "Scena Irona: mikser odtworzony ze zrzutów stołu (pętla, maska luma z odwróceniem) i rack RAM na trasie szeregowej, profil NTSC."
+  }
+}

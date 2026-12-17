@@ -1,0 +1,394 @@
+{
+  "version": 1,
+  "racks": [
+    [
+      {
+        "type": "keyer",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 0.81,
+            "source": "bass",
+            "depth": 0.37
+          },
+          {
+            "base": 0.34,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.001,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 1,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 214,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.01,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.43,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 1,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 264,
+            "source": "off",
+            "depth": 0
+          }
+        ]
+      },
+      {
+        "type": "kaleido",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 2,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 55,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 3.94,
+            "source": "off",
+            "depth": 0
+          }
+        ]
+      },
+      {
+        "type": "mirror",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 9,
+            "source": "lfo1",
+            "depth": 0.32
+          },
+          {
+            "base": 7,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.24,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": -0.52,
+            "source": "off",
+            "depth": 0
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "type": "enhancer",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 2.05,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.285,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.16,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 9.8,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.63,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.96,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.92,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.84,
+            "source": "bass",
+            "depth": -0.16
+          },
+          {
+            "base": 1,
+            "source": "off",
+            "depth": 0
+          }
+        ]
+      },
+      {
+        "type": "edge",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 7.5,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 9.5,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.92,
+            "source": "off",
+            "depth": 0
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "type": "composite",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 0.251,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": -0.493,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 112,
+            "source": "lfo2",
+            "depth": -0.38
+          },
+          {
+            "base": 14,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.66,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.34,
+            "source": "bass",
+            "depth": -0.35
+          },
+          {
+            "base": 0.16,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.1,
+            "source": "off",
+            "depth": 0
+          }
+        ]
+      },
+      {
+        "type": "feedback",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 0.7,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.349,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.904,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 11.7,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.157,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.051,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 81.9,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.62,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": -0.121,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.5,
+            "source": "bass",
+            "depth": -0.1
+          },
+          {
+            "base": 1.53,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.06,
+            "source": "off",
+            "depth": 0
+          }
+        ]
+      }
+    ]
+  ],
+  "maskSettings": {
+    "size": 0.38,
+    "softness": 0.035,
+    "invert": false,
+    "x": 0,
+    "y": 0,
+    "stripes": 8,
+    "speed": 0.4
+  },
+  "blend": "fade",
+  "mask": "none",
+  "crossfade": 47,
+  "lfo": [
+    {
+      "rate": 0.2,
+      "phase": 0,
+      "gain": 100,
+      "shape": "sine"
+    },
+    {
+      "rate": 0.73,
+      "phase": 0,
+      "gain": 100,
+      "shape": "sine"
+    }
+  ],
+  "shapes": [
+    [
+      {
+        "type": "diamond",
+        "x": -0.275,
+        "y": 0.29,
+        "size": 0.6,
+        "aspect": 1,
+        "angle": 80,
+        "spin": 75,
+        "pulse": 0,
+        "alpha": 1,
+        "color": "#e5ccb0",
+        "visible": true,
+        "motion": "orbit",
+        "travelX": 0.16,
+        "travelY": 0.135,
+        "breathe": 0.05,
+        "tilt": 0,
+        "rate": 0.515
+      }
+    ],
+    [
+      {
+        "type": "bar",
+        "x": 0.08,
+        "y": 0,
+        "size": 0.78,
+        "aspect": 1.65,
+        "angle": -22,
+        "spin": 0,
+        "pulse": 0,
+        "alpha": 1,
+        "color": "#b1463f",
+        "visible": true,
+        "motion": "off",
+        "travelX": 0.16,
+        "travelY": 0.11,
+        "breathe": 0,
+        "tilt": 0,
+        "rate": 0.12
+      }
+    ]
+  ],
+  "outputSignal": {
+    "profile": "pal",
+    "values": [
+      1.6,
+      5,
+      15.6,
+      0.39,
+      0.031,
+      0.007,
+      0.53,
+      0.01,
+      1.19
+    ]
+  }
+}

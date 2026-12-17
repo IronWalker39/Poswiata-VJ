@@ -1,0 +1,79 @@
+{
+  "id": "scanBass",
+  "name": "Raster na basie · audio",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "scanBass-rackB-0",
+            "type": "wave",
+            "enabled": true,
+            "params": {
+              "waveX": 0.012,
+              "waveY": 0.008,
+              "frequency": 7,
+              "speed": 0.8
+            },
+            "modulation": {
+              "waveY": {
+                "source": "audio.bass",
+                "depth": 0.22
+              }
+            }
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "scanBass-rackProgram-0",
+            "type": "injection",
+            "enabled": true,
+            "params": {
+              "frequency": 15642,
+              "amplitude": 0.16,
+              "phase": 0,
+              "drift": 0.05,
+              "waveform": 0,
+              "luma": 0.62,
+              "chroma": 0.68,
+              "sync": 0.11,
+              "standard": 0
+            },
+            "modulation": {
+              "amplitude": {
+                "source": "audio.level",
+                "depth": 0.3
+              },
+              "drift": {
+                "source": "audio.bass",
+                "depth": 0.08
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

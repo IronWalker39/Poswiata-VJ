@@ -1,0 +1,327 @@
+{
+  "schemaVersion": 1,
+  "id": "factory-scene-303-pyramid",
+  "kind": "scene",
+  "name": "303 Pyramid",
+  "created": "2026-12-15T22:31:13.078Z",
+  "updated": "2026-12-15T22:32:06.235Z",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "full",
+    "signal": {
+      "profile": "ntsc"
+    },
+    "route": "serial",
+    "tags": [
+      "autorskie",
+      "chroma",
+      "kalejdoskop",
+      "NTSC"
+    ],
+    "notes": "Mikser „Przesuw chromy” i receptura „Pryzmat” na trasie szeregowej, profil NTSC. Źródła to ruchome generatory (tunel i pierścienie) zamiast prywatnych klipów.",
+    "modules": {
+      "zrodloA": {
+        "type": "zrodlo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "source": "generator",
+          "generator": "tunnel",
+          "overlay": false,
+          "hue": 76,
+          "speed": 1,
+          "scale": 1,
+          "angle": 0,
+          "sides": 6,
+          "clipIn": 0,
+          "clipOut": 0,
+          "clipSpeed": 1
+        },
+        "layers": [
+          {
+            "type": "circle",
+            "x": -0.09,
+            "y": 0,
+            "size": 0.6,
+            "aspect": 1,
+            "angle": 0,
+            "spin": 0,
+            "pulse": 0,
+            "alpha": 1,
+            "color": "#e5ccb0",
+            "visible": true,
+            "motion": "off",
+            "travelX": 0.16,
+            "travelY": 0.11,
+            "breathe": 0,
+            "tilt": 0,
+            "rate": 0.12
+          }
+        ]
+      },
+      "zrodloB": {
+        "type": "zrodlo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "source": "generator",
+          "generator": "rings",
+          "overlay": false,
+          "hue": 329,
+          "speed": 1,
+          "scale": 1,
+          "angle": 0,
+          "sides": 6,
+          "clipIn": 0,
+          "clipOut": 0,
+          "clipSpeed": 4
+        },
+        "layers": [
+          {
+            "type": "bar",
+            "x": 0.08,
+            "y": 0,
+            "size": 0.78,
+            "aspect": 1.65,
+            "angle": -22,
+            "spin": 0,
+            "pulse": 0,
+            "alpha": 1,
+            "color": "#b1463f",
+            "visible": true,
+            "motion": "off",
+            "travelX": 0.16,
+            "travelY": 0.11,
+            "breathe": 0,
+            "tilt": 0,
+            "rate": 0.12
+          }
+        ]
+      },
+      "audio": {
+        "type": "audio",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "edgeLow": 40,
+          "split1": 250,
+          "split2": 2400,
+          "edgeHigh": 10000,
+          "gainBass": 82,
+          "attackBass": 1,
+          "releaseBass": 31,
+          "gainMid": 100,
+          "attackMid": 33,
+          "releaseMid": 111,
+          "gainTreble": 100,
+          "attackTreble": 33,
+          "releaseTreble": 111
+        }
+      },
+      "lfo": {
+        "type": "lfo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "rate1": 0.2,
+          "phase1": 0,
+          "gain1": 100,
+          "shape1": "sine",
+          "rate2": 0.73,
+          "phase2": 0,
+          "gain2": 100,
+          "shape2": "sine"
+        }
+      },
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "2fe68223-aac6-4c28-a2ab-2ab6899aada4",
+            "type": "mirror",
+            "enabled": true,
+            "params": {
+              "tilesX": 8,
+              "tilesY": 3,
+              "phaseX": 0.19,
+              "phaseY": -0.57
+            },
+            "modulation": {
+              "tilesX": {
+                "source": "lfo.lfo1",
+                "depth": -0.11
+              }
+            }
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "964754de-eac0-4c8f-af29-91bc7f19694b",
+            "type": "wave",
+            "enabled": true,
+            "params": {
+              "waveX": 0.001,
+              "waveY": -0.04,
+              "frequency": 23.5,
+              "speed": -0.6
+            },
+            "modulation": {
+              "waveX": {
+                "source": "audio.treble",
+                "depth": 0.17
+              },
+              "waveY": {
+                "source": "audio.bass",
+                "depth": 0.2
+              }
+            }
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "77500556-082e-4d81-88c3-af6164717077",
+            "type": "poster",
+            "enabled": true,
+            "params": {
+              "levels": 61,
+              "solarization": 0.46,
+              "threshold": 0.97
+            },
+            "modulation": {
+              "solarization": {
+                "source": "lfo.lfo2",
+                "depth": -0.26
+              }
+            }
+          },
+          {
+            "id": "742e9244-18c4-41da-919d-56b2fd574ca9",
+            "type": "kaleido",
+            "enabled": true,
+            "params": {
+              "segments": 4,
+              "phase": 17,
+              "zoom": 2.27
+            },
+            "modulation": {
+              "zoom": {
+                "source": "audio.level",
+                "depth": 0.05
+              }
+            }
+          }
+        ]
+      },
+      "kanalA": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": -64,
+          "saturation": 1.4,
+          "contrast": 1.04,
+          "black": 0
+        }
+      },
+      "kanalB": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 55,
+          "saturation": 1.3,
+          "contrast": 1.1,
+          "black": -0.025
+        }
+      },
+      "mikser": {
+        "type": "mikser",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "glitch": 15,
+          "scan": 34,
+          "crossfade": 86,
+          "blend": "fade",
+          "mask": "wipe",
+          "invert": false,
+          "size": 0.38,
+          "softness": 0.035,
+          "x": 0,
+          "y": 0,
+          "stripes": 8,
+          "speed": 0.4
+        }
+      },
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.79,
+          "gain": 1,
+          "zoom": 1.001,
+          "rotation": 0,
+          "shiftX": -0.014,
+          "shiftY": 0.002,
+          "hueStep": 3.8,
+          "black": 0,
+          "blur": 7,
+          "amount": 0,
+          "threshold": 0.4,
+          "softness": 0.04,
+          "resonance": 0.2,
+          "chroma1H": 0.9,
+          "burst": 8,
+          "rate": 0.16,
+          "hueDepth": 4,
+          "resonanceDepth": 0.24,
+          "returnTap": "mixer",
+          "eraseSource": 0,
+          "cvSource": "off",
+          "speed": 0.4,
+          "divider": 1
+        }
+      },
+      "profil": {
+        "type": "profilWyjscia",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "profile": "ntsc",
+          "lumaBlur": 1,
+          "chromaBlur": 5,
+          "chromaDelay": 2.8,
+          "leakage": 0.23,
+          "noise": 0.017,
+          "tracking": 0.001,
+          "scanlines": 0.18,
+          "black": 0.032,
+          "saturation": 0.9
+        }
+      },
+      "wyjscie": {
+        "type": "wyjscie",
+        "version": 1,
+        "enabled": true,
+        "params": {}
+      }
+    }
+  }
+}

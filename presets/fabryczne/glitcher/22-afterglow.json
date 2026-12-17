@@ -1,0 +1,85 @@
+{
+  "id": "afterglow",
+  "name": "Smugi luminancji",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "afterglow-rackB-0",
+            "type": "blur",
+            "enabled": true,
+            "params": {
+              "radius": 8,
+              "angle": 0,
+              "mix": 0.4
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "afterglow-rackProgram-0",
+            "type": "feedback",
+            "enabled": true,
+            "params": {
+              "amount": 0.79,
+              "decay": 0.94,
+              "zoom": 1.008,
+              "rotation": -0.25,
+              "shiftX": 0,
+              "shiftY": -0.009,
+              "hueStep": -1.6,
+              "addition": 0.32,
+              "black": -0.012,
+              "contrast": 1.05,
+              "saturation": 0.91,
+              "traceThreshold": 0.25,
+              "speed": 0.4,
+              "divider": 1
+            },
+            "modulation": {}
+          },
+          {
+            "id": "afterglow-rackProgram-1",
+            "type": "composite",
+            "enabled": true,
+            "params": {
+              "syncError": 0.012,
+              "verticalShift": 0,
+              "burstPhase": 5,
+              "chromaDelay": 6,
+              "saturation": 1,
+              "syncRecovery": 0.9,
+              "leakage": 0.17,
+              "speed": 7
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

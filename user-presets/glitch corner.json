@@ -1,0 +1,276 @@
+{
+  "version": 2,
+  "chromaDelay": "positive-right",
+  "route": "serial",
+  "analogTempo": {
+    "speed": 0.46,
+    "divider": 1
+  },
+  "racks": [
+    [
+      {
+        "type": "kaleido",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 2,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": -106,
+            "source": "off",
+            "depth": -0.24
+          },
+          {
+            "base": 0.9,
+            "source": "off",
+            "depth": 0
+          }
+        ]
+      },
+      {
+        "type": "ram",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 0,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.3,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 41486,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 174,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 110,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 80,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 9,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 11,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 22,
+            "source": "off",
+            "depth": 0
+          }
+        ]
+      },
+      {
+        "type": "injection",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 15791,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.48,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 27,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 1.925,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 1,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.53,
+            "source": "bass",
+            "depth": 0.29
+          },
+          {
+            "base": 0.08,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.14,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 1,
+            "source": "off",
+            "depth": 0
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "type": "displace",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 0.373,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 0.151,
+            "source": "treble",
+            "depth": -0.02
+          },
+          {
+            "base": 1,
+            "source": "lfo1",
+            "depth": -0.38
+          }
+        ]
+      }
+    ],
+    [
+      {
+        "type": "edge",
+        "enabled": true,
+        "open": true,
+        "params": [
+          {
+            "base": 8,
+            "source": "off",
+            "depth": 0
+          },
+          {
+            "base": 2.3,
+            "source": "level",
+            "depth": 0.25
+          },
+          {
+            "base": 1,
+            "source": "off",
+            "depth": 0
+          }
+        ]
+      }
+    ]
+  ],
+  "maskSettings": {
+    "size": 0.117,
+    "softness": 0.102,
+    "invert": true,
+    "x": 0,
+    "y": 0,
+    "stripes": 8,
+    "speed": 0.4
+  },
+  "mask": "luma",
+  "crossfade": 50,
+  "blend": "fade",
+  "lfo": [
+    {
+      "rate": 0.21,
+      "phase": 0,
+      "gain": 100,
+      "shape": "sine"
+    },
+    {
+      "rate": 0.07,
+      "phase": 0,
+      "gain": 100,
+      "shape": "sine"
+    }
+  ],
+  "shapes": [
+    [
+      {
+        "type": "circle",
+        "x": -0.09,
+        "y": 0,
+        "size": 0.6,
+        "aspect": 1,
+        "angle": 0,
+        "spin": 0,
+        "pulse": 0,
+        "alpha": 1,
+        "color": "#e5ccb0",
+        "visible": true,
+        "motion": "orbit",
+        "travelX": 0.16,
+        "travelY": 0.11,
+        "breathe": 0,
+        "tilt": 0,
+        "rate": 0.34
+      }
+    ],
+    [
+      {
+        "type": "bar",
+        "x": 0.08,
+        "y": 0,
+        "size": 0.78,
+        "aspect": 1.65,
+        "angle": -22,
+        "spin": 0,
+        "pulse": 0,
+        "alpha": 1,
+        "color": "#b1463f",
+        "visible": true,
+        "motion": "off",
+        "travelX": 0.16,
+        "travelY": 0.11,
+        "breathe": 0,
+        "tilt": 0,
+        "rate": 0.12
+      }
+    ]
+  ],
+  "outputSignal": {
+    "profile": "digital",
+    "values": [
+      1.2,
+      4,
+      1.8,
+      0.14,
+      0.011,
+      0.001,
+      0.14,
+      0.025,
+      0.86
+    ]
+  }
+}

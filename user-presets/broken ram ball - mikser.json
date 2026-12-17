@@ -1,0 +1,57 @@
+{
+  "kind": "poswiata-mixer",
+  "version": 1,
+  "analog": {
+    "a": [
+      0,
+      1.31,
+      1.44,
+      -0.09
+    ],
+    "b": [
+      0,
+      1.05,
+      1.7,
+      -0.16
+    ],
+    "loop": [
+      0.79,
+      1.17,
+      1.00986103,
+      0.809029888,
+      -6.9453e-05,
+      0,
+      2.8,
+      -0.038,
+      0,
+      0.5,
+      0.6,
+      12.8
+    ],
+    "erase": [
+      0,
+      0.4,
+      0.04
+    ],
+    "cv": [
+      1.8,
+      4,
+      0.24
+    ],
+    "speed": 0.46,
+    "divider": 1,
+    "eraseSource": 0,
+    "cvSource": "osc"
+  },
+  "maskSettings": {
+    "size": 0.235,
+    "softness": 0.276,
+    "invert": true,
+    "x": 0,
+    "y": 0,
+    "stripes": 8,
+    "speed": 0.4
+  },
+  "mask": "luma",
+  "crossfade": 50
+}

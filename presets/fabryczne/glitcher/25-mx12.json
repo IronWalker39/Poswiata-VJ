@@ -1,0 +1,53 @@
+{
+  "id": "mx12",
+  "name": "MX12 · patch RAM na B",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "mx12-rackB-0",
+            "type": "ram",
+            "enabled": true,
+            "params": {
+              "mix": 1,
+              "coverage": 0.7,
+              "addressXor": 2176,
+              "lumaXor": 32,
+              "cbXor": 64,
+              "crXor": 32,
+              "blockSize": 20,
+              "writeRate": 9,
+              "freeze": 0,
+              "randomRate": 5
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      }
+    }
+  }
+}

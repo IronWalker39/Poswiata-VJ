@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<title>Poświata · próby toru wideo</title>
+<style>
+  body { font: 1rem system-ui; margin: 2rem; background: #17191c; color: #eee }
+  canvas { width: 256px; image-rendering: pixelated; border: 1px solid #888 }
+  pre { white-space: pre-wrap }
+  #charts { display: flex; flex-wrap: wrap; gap: 1rem }
+  figure { margin: 0 }
+</style>
+<h1>Próby toru wideo</h1>
+<p>Program 64 × 32. Czasy prezentacji są symulowane. Wyniki pochodzą z odczytu pikseli WebGL2.</p>
+<p><a href="?history=rgba8" style="color:skyblue">Powtórz z pamięcią RGBA8</a></p>
+<canvas width="64" height="32" hidden></canvas>
+<div id="charts"></div>
+<pre id="results"></pre>
+<script src="../graph.js"></script>
+<script src="../engine.js"></script>
+<script src="tempo.js"></script>
+<script src="tor-wideo.js"></script>
+</html>

@@ -1,0 +1,36 @@
+{
+  "id": "loop-phosphor",
+  "name": "Fosfor i smugi",
+  "scope": "loop",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "mixer",
+    "modules": {
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.85,
+          "gain": 1.04,
+          "zoom": 1.018,
+          "rotation": 0.65,
+          "shiftX": 0.002,
+          "shiftY": -0.004,
+          "hueStep": 2.3,
+          "black": -0.009,
+          "blur": 4.2,
+          "amount": 0,
+          "threshold": 0.4,
+          "softness": 0.04,
+          "resonance": 0.54,
+          "chroma1H": 0.24,
+          "burst": 2,
+          "eraseSource": 0
+        }
+      }
+    }
+  }
+}

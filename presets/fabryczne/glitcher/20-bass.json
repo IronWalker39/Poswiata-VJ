@@ -1,0 +1,85 @@
+{
+  "id": "bass",
+  "name": "Puls basu · audio",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "bass-rackA-0",
+            "type": "transform",
+            "enabled": true,
+            "params": {
+              "zoom": 1,
+              "rotation": 0,
+              "x": 0,
+              "y": 0
+            },
+            "modulation": {
+              "zoom": {
+                "source": "audio.bass",
+                "depth": 0.28
+              }
+            }
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "bass-rackProgram-0",
+            "type": "wave",
+            "enabled": true,
+            "params": {
+              "waveX": 0.012,
+              "waveY": 0,
+              "frequency": 6,
+              "speed": 2
+            },
+            "modulation": {
+              "waveX": {
+                "source": "audio.bass",
+                "depth": 0.25
+              }
+            }
+          },
+          {
+            "id": "bass-rackProgram-1",
+            "type": "rgb",
+            "enabled": true,
+            "params": {
+              "shiftX": 0.006,
+              "shiftY": 0
+            },
+            "modulation": {
+              "shiftY": {
+                "source": "audio.treble",
+                "depth": 0.18
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

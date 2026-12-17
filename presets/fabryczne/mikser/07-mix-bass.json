@@ -1,0 +1,81 @@
+{
+  "id": "mix-bass",
+  "name": "Bas wycina ślad",
+  "scope": "mixer",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "mixer",
+    "modules": {
+      "kanalA": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1,
+          "contrast": 1,
+          "black": 0
+        }
+      },
+      "kanalB": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1,
+          "contrast": 1,
+          "black": 0
+        }
+      },
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.78,
+          "gain": 1.08,
+          "zoom": 0.993,
+          "rotation": -0.7,
+          "shiftX": 0.004,
+          "shiftY": 0,
+          "hueStep": -2.5,
+          "black": 0,
+          "blur": 3.8,
+          "amount": 0.82,
+          "threshold": 0.33,
+          "softness": 0.06,
+          "resonance": 0.26,
+          "chroma1H": 0.18,
+          "burst": 3,
+          "rate": 0.24,
+          "hueDepth": 14,
+          "resonanceDepth": 0.55,
+          "returnTap": "mixer",
+          "eraseSource": 2,
+          "cvSource": "bass",
+          "speed": 0.25,
+          "divider": 1
+        }
+      },
+      "mikser": {
+        "type": "mikser",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "crossfade": 62,
+          "mask": "diamond",
+          "size": 0.38,
+          "softness": 0.035,
+          "invert": false,
+          "x": 0,
+          "y": 0,
+          "stripes": 8,
+          "speed": 0.4
+        }
+      }
+    }
+  }
+}

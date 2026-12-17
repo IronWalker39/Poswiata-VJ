@@ -1,0 +1,89 @@
+{
+  "id": "comet",
+  "name": "Ogon komety · LFO",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "comet-rackB-0",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": -28,
+              "saturation": 1.35,
+              "contrast": 1.14,
+              "brightness": 0
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "comet-rackProgram-0",
+            "type": "feedback",
+            "enabled": true,
+            "params": {
+              "amount": 0.83,
+              "decay": 0.96,
+              "zoom": 0.987,
+              "rotation": -1.1,
+              "shiftX": -0.008,
+              "shiftY": 0.012,
+              "hueStep": -2,
+              "addition": 0.47,
+              "black": 0,
+              "contrast": 1,
+              "saturation": 1,
+              "traceThreshold": 0,
+              "speed": 0.35,
+              "divider": 1
+            },
+            "modulation": {
+              "rotation": {
+                "source": "lfo.lfo1",
+                "depth": 0.12
+              },
+              "shiftX": {
+                "source": "lfo.lfo2",
+                "depth": 0.08
+              }
+            }
+          },
+          {
+            "id": "comet-rackProgram-1",
+            "type": "rgb",
+            "enabled": true,
+            "params": {
+              "shiftX": 0.013,
+              "shiftY": 0
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

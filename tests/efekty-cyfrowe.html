@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<title>Poświata · efekty cyfrowe</title>
+<canvas id="screen" width="960" height="540"></canvas>
+<script src="../graph.js"></script>
+<script src="../engine.js"></script>
+<script>
+"use strict";
+// Bench for the phase 7 effects: a known picture through Glitcher Program
+// only (mixer at A, no channels or loop, no output profile).
+function digitalBench(width = 960, height = 540, options = {}) {
+  const screen = document.getElementById("screen");
+  screen.width = width;
+  screen.height = height;
+  const engine = createVideoEngine(screen, { units: { width: 960, height: 540 }, ...options });
+  const gl = screen.getContext("webgl2");
+  const source = document.createElement("canvas");
+  source.width = width;
+  source.height = height;
+  const brush = source.getContext("2d");
+  const racks = [[], [], []];
+  const mix = { blend: 0, mask: 0, params: [0, .5, .01, 0, 0, 0, 1, 0] };
+  const picture = brush.createImageData(width, height);
+  // Random colours whose luma (as 8-bit values) stays clear of the sort thresholds .25 and .8.
+  function sortable(random) {
+    for (;;) {
+      const rgb = [random(), random(), random()].map(v => Math.round(v * 255) / 255);
+      const key = .2126 * rgb[0] + .7152 * rgb[1] + .0722 * rgb[2];
+      if (Math.abs(key - .25) > .01 && Math.abs(key - .8) > .01) return rgb;
+    }
+  }
+  // kind: "gradient", "random", "sortable", "moving" (checker shifted by `shift` px) or a grey level 0–255.
+  function paint(kind, shift = 0) {
+    let seed = 12345;
+    const random = () => (seed = (Math.imul(seed, 1103515245) + 12345) >>> 0) / 4294967296;
+    for (let y = 0; y < height; y++) for (let x = 0; x < width; x++) {
+      const i = (y * width + x) * 4;
+      const rgb = typeof kind === "number" ? [kind / 255, kind / 255, kind / 255]
+        : kind === "gradient" ? [x / (width - 1), y / (height - 1), (x + y) / (width + height - 2)]
+        : kind === "moving" ? [((x + shift) >> 4 & 1) * .8, (y >> 4 & 1) * .6, .3]
+        : kind === "sortable" ? sortable(random)
+        : [random(), random(), random()];
+      rgb.forEach((v, c) => { picture.data[i + c] = Math.round(v * 255); });
+      picture.data[i + 3] = 255;
+    }
+    brush.putImageData(picture, 0, 0);
+    return picture.data.slice();
+  }
+  function effect(type, values = {}) {
+    const definition = effects[type];
+    const params = definition.params.map(([, , , initial]) => ({ base: initial, source: "off", depth: 0 }));
+    for (const [index, value] of Object.entries(values)) params[index].base = value;
+    return { type, enabled: true, params };
+  }
+  function render(chain, number = 7) {
+    racks[2] = chain;
+    const field = { number, parity: number % 2, time: number / 50, dtMs: 20 };
+    engine.render([source, source], racks, mix, field.time, {}, field);
+    engine.present();
+    const data = new Uint8Array(width * height * 4);
+    gl.readPixels(0, 0, width, height, gl.RGBA, gl.UNSIGNED_BYTE, data);
+    if (gl.getError()) throw Error("WebGL");
+    // Rows from the top, as in the source picture.
+    const rows = new Uint8Array(data.length);
+    for (let y = 0; y < height; y++) rows.set(data.subarray((height - 1 - y) * width * 4, (height - y) * width * 4), y * width * 4);
+    return rows;
+  }
+  async function digest(data) {
+    return Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256", data)), n => n.toString(16).padStart(2, "0")).join("");
+  }
+  return { engine, gl, paint, effect, render, digest, width, height };
+}
+</script>
+</html>

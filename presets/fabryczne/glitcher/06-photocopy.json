@@ -1,0 +1,83 @@
+{
+  "id": "photocopy",
+  "name": "Kserokopia",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "photocopy-rackA-0",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": 0,
+              "saturation": 0,
+              "contrast": 1.55,
+              "brightness": 0.05
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "photocopy-rackB-0",
+            "type": "edge",
+            "enabled": true,
+            "params": {
+              "intensity": 3.4,
+              "radius": 1.6,
+              "mix": 0.85
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "photocopy-rackProgram-0",
+            "type": "poster",
+            "enabled": true,
+            "params": {
+              "levels": 4,
+              "solarization": 0.35,
+              "threshold": 0.55
+            },
+            "modulation": {}
+          },
+          {
+            "id": "photocopy-rackProgram-1",
+            "type": "analog",
+            "enabled": true,
+            "params": {
+              "jitter": 0.02,
+              "grain": 0.15,
+              "scanlines": 0.12,
+              "bandHeight": 4
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

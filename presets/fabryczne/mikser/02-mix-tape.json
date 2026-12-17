@@ -1,0 +1,81 @@
+{
+  "id": "mix-tape",
+  "name": "Rozbieg taśmy",
+  "scope": "mixer",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "mixer",
+    "modules": {
+      "kanalA": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": -12,
+          "saturation": 0.82,
+          "contrast": 1.08,
+          "black": -0.02
+        }
+      },
+      "kanalB": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 18,
+          "saturation": 1.2,
+          "contrast": 0.95,
+          "black": 0.01
+        }
+      },
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.72,
+          "gain": 0.99,
+          "zoom": 1.009,
+          "rotation": -0.15,
+          "shiftX": 0.007,
+          "shiftY": 0.004,
+          "hueStep": 1.2,
+          "black": -0.002,
+          "blur": 9.5,
+          "amount": 0,
+          "threshold": 0.4,
+          "softness": 0.04,
+          "resonance": 0.15,
+          "chroma1H": 0.55,
+          "burst": 6,
+          "rate": 0.16,
+          "hueDepth": 4,
+          "resonanceDepth": 0.24,
+          "returnTap": "mixer",
+          "eraseSource": 0,
+          "cvSource": "off",
+          "speed": 0.45,
+          "divider": 1
+        }
+      },
+      "mikser": {
+        "type": "mikser",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "crossfade": 50,
+          "mask": "none",
+          "size": 0.38,
+          "softness": 0.035,
+          "invert": false,
+          "x": 0,
+          "y": 0,
+          "stripes": 8,
+          "speed": 0.4
+        }
+      }
+    }
+  }
+}

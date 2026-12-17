@@ -1,0 +1,93 @@
+{
+  "id": "phosphor",
+  "name": "Fosfor CRT",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "phosphor-rackA-0",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": 80,
+              "saturation": 0.75,
+              "contrast": 1.45,
+              "brightness": -0.06
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "phosphor-rackProgram-0",
+            "type": "edge",
+            "enabled": true,
+            "params": {
+              "intensity": 2.4,
+              "radius": 2,
+              "mix": 0.5
+            },
+            "modulation": {}
+          },
+          {
+            "id": "phosphor-rackProgram-1",
+            "type": "feedback",
+            "enabled": true,
+            "params": {
+              "amount": 0.6,
+              "decay": 0.88,
+              "zoom": 1.004,
+              "rotation": 0,
+              "shiftX": 0,
+              "shiftY": -0.006,
+              "hueStep": 0,
+              "addition": 0.4,
+              "black": 0,
+              "contrast": 1,
+              "saturation": 1,
+              "traceThreshold": 0,
+              "speed": 0.5,
+              "divider": 1
+            },
+            "modulation": {}
+          },
+          {
+            "id": "phosphor-rackProgram-2",
+            "type": "analog",
+            "enabled": true,
+            "params": {
+              "jitter": 0.008,
+              "grain": 0.035,
+              "scanlines": 0.45,
+              "bandHeight": 8
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

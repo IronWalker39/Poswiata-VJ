@@ -1,0 +1,87 @@
+{
+  "id": "acid",
+  "name": "Kwasowa paleta · LFO",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "acid-rackA-0",
+            "type": "poster",
+            "enabled": true,
+            "params": {
+              "levels": 5,
+              "solarization": 0.25,
+              "threshold": 0.46
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "acid-rackB-0",
+            "type": "mirror",
+            "enabled": true,
+            "params": {
+              "tilesX": 2,
+              "tilesY": 1,
+              "phaseX": 0,
+              "phaseY": 0
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "acid-rackProgram-0",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": 0,
+              "saturation": 2,
+              "contrast": 1.15,
+              "brightness": 0
+            },
+            "modulation": {
+              "hue": {
+                "source": "lfo.lfo1",
+                "depth": 0.48
+              }
+            }
+          },
+          {
+            "id": "acid-rackProgram-1",
+            "type": "rgb",
+            "enabled": true,
+            "params": {
+              "shiftX": 0.018,
+              "shiftY": 0.013
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

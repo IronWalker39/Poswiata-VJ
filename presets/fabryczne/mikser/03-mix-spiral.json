@@ -1,0 +1,81 @@
+{
+  "id": "mix-spiral",
+  "name": "Spirala fosforu",
+  "scope": "mixer",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "mixer",
+    "modules": {
+      "kanalA": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1,
+          "contrast": 1,
+          "black": 0
+        }
+      },
+      "kanalB": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1,
+          "contrast": 1,
+          "black": 0
+        }
+      },
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.85,
+          "gain": 1.04,
+          "zoom": 1.018,
+          "rotation": 0.65,
+          "shiftX": 0.002,
+          "shiftY": -0.004,
+          "hueStep": 2.3,
+          "black": -0.009,
+          "blur": 4.2,
+          "amount": 0,
+          "threshold": 0.4,
+          "softness": 0.04,
+          "resonance": 0.54,
+          "chroma1H": 0.24,
+          "burst": 2,
+          "rate": 0.16,
+          "hueDepth": 4,
+          "resonanceDepth": 0.24,
+          "returnTap": "mixer",
+          "eraseSource": 0,
+          "cvSource": "off",
+          "speed": 0.55,
+          "divider": 1
+        }
+      },
+      "mikser": {
+        "type": "mikser",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "crossfade": 68,
+          "mask": "circle",
+          "size": 0.62,
+          "softness": 0.035,
+          "invert": false,
+          "x": 0,
+          "y": 0,
+          "stripes": 8,
+          "speed": 0.4
+        }
+      }
+    }
+  }
+}

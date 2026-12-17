@@ -1,0 +1,57 @@
+{
+  "id": "loopProc",
+  "name": "Proc amp w pętli",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "loopProc-rackProgram-0",
+            "type": "feedback",
+            "enabled": true,
+            "params": {
+              "amount": 0.83,
+              "decay": 0.96,
+              "zoom": 1.018,
+              "rotation": 1.2,
+              "shiftX": 0,
+              "shiftY": 0,
+              "hueStep": 3.5,
+              "addition": 0.15,
+              "black": -0.012,
+              "contrast": 1.07,
+              "saturation": 1.13,
+              "traceThreshold": 0,
+              "speed": 0.25,
+              "divider": 1
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

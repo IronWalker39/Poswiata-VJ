@@ -1,0 +1,33 @@
+{
+  "schemaVersion": 1,
+  "id": "factory-scene-poswiata",
+  "kind": "scene",
+  "name": "Poświata",
+  "created": "2026-12-13T00:00:00.000Z",
+  "updated": "2026-12-13T00:00:00.000Z",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "full",
+    "route": "serial",
+    "signal": {
+      "profile": "pal"
+    },
+    "modules": {
+      "petla": {
+        "type": "petla",
+        "enabled": true,
+        "version": 1,
+        "params": {
+          "returnLevel": 0.62,
+          "rotation": 0.8,
+          "speed": 0.46
+        }
+      }
+    },
+    "tags": [
+      "PAL"
+    ],
+    "notes": "Dwa kształty i powolny obrót powrotu."
+  }
+}

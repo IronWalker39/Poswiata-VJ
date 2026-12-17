@@ -1,0 +1,81 @@
+{
+  "id": "mix-strobe",
+  "name": "Migawka na cztery",
+  "scope": "mixer",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "mixer",
+    "modules": {
+      "kanalA": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1,
+          "contrast": 1,
+          "black": 0
+        }
+      },
+      "kanalB": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1,
+          "contrast": 1,
+          "black": 0
+        }
+      },
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.84,
+          "gain": 1.02,
+          "zoom": 1.024,
+          "rotation": -1.3,
+          "shiftX": 0.012,
+          "shiftY": 0,
+          "hueStep": 1.8,
+          "black": -0.01,
+          "blur": 2,
+          "amount": 0,
+          "threshold": 0.4,
+          "softness": 0.04,
+          "resonance": 0.12,
+          "chroma1H": 0,
+          "burst": 0,
+          "rate": 0.16,
+          "hueDepth": 4,
+          "resonanceDepth": 0.24,
+          "returnTap": "mixer",
+          "eraseSource": 0,
+          "cvSource": "off",
+          "speed": 0.7,
+          "divider": 4
+        }
+      },
+      "mikser": {
+        "type": "mikser",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "crossfade": 75,
+          "mask": "bars",
+          "size": 0.38,
+          "softness": 0.035,
+          "invert": false,
+          "x": 0,
+          "y": 0,
+          "stripes": 5,
+          "speed": 0.4
+        }
+      }
+    }
+  }
+}

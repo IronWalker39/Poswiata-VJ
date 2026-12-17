@@ -1,0 +1,69 @@
+{
+  "id": "tape",
+  "name": "Taśma VHS",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "tape-rackProgram-0",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": -9,
+              "saturation": 0.7,
+              "contrast": 1.18,
+              "brightness": -0.03
+            },
+            "modulation": {}
+          },
+          {
+            "id": "tape-rackProgram-1",
+            "type": "rgb",
+            "enabled": true,
+            "params": {
+              "shiftX": 0.016,
+              "shiftY": 0.002
+            },
+            "modulation": {}
+          },
+          {
+            "id": "tape-rackProgram-2",
+            "type": "analog",
+            "enabled": true,
+            "params": {
+              "jitter": 0.055,
+              "grain": 0.12,
+              "scanlines": 0.43,
+              "bandHeight": 13
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

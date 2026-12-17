@@ -1,0 +1,36 @@
+{
+  "id": "loop-tape",
+  "name": "Powrót taśmy",
+  "scope": "loop",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "mixer",
+    "modules": {
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.72,
+          "gain": 0.99,
+          "zoom": 1.009,
+          "rotation": -0.15,
+          "shiftX": 0.007,
+          "shiftY": 0.004,
+          "hueStep": 1.2,
+          "black": -0.002,
+          "blur": 9.5,
+          "amount": 0,
+          "threshold": 0.4,
+          "softness": 0.04,
+          "resonance": 0.15,
+          "chroma1H": 0.55,
+          "burst": 6,
+          "eraseSource": 0
+        }
+      }
+    }
+  }
+}

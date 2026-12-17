@@ -1,0 +1,292 @@
+{
+  "schemaVersion": 1,
+  "id": "factory-scene-fosfor-i-spirala",
+  "kind": "scene",
+  "name": "Fosfor i spirala",
+  "created": "2026-12-14T00:00:00.000Z",
+  "updated": "2026-12-14T00:00:00.000Z",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "full",
+    "signal": {
+      "profile": "pal"
+    },
+    "route": "serial",
+    "modules": {
+      "zrodloA": {
+        "type": "zrodlo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "source": "shapes",
+          "generator": "tunnel",
+          "overlay": false,
+          "hue": 76,
+          "speed": 1,
+          "scale": 1,
+          "angle": 0,
+          "sides": 6
+        },
+        "layers": [
+          {
+            "type": "circle",
+            "x": -0.09,
+            "y": 0,
+            "size": 0.6,
+            "aspect": 1,
+            "angle": 0,
+            "spin": 0,
+            "pulse": 0,
+            "alpha": 1,
+            "color": "#e5ccb0",
+            "visible": true,
+            "motion": "off",
+            "travelX": 0.16,
+            "travelY": 0.11,
+            "breathe": 0,
+            "tilt": 0,
+            "rate": 0.12
+          }
+        ]
+      },
+      "zrodloB": {
+        "type": "zrodlo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "source": "shapes",
+          "generator": "rings",
+          "overlay": false,
+          "hue": 329,
+          "speed": 1,
+          "scale": 1,
+          "angle": 0,
+          "sides": 6
+        },
+        "layers": [
+          {
+            "type": "bar",
+            "x": 0.08,
+            "y": 0,
+            "size": 0.78,
+            "aspect": 1.65,
+            "angle": -22,
+            "spin": 0,
+            "pulse": 0,
+            "alpha": 1,
+            "color": "#b1463f",
+            "visible": true,
+            "motion": "off",
+            "travelX": 0.16,
+            "travelY": 0.11,
+            "breathe": 0,
+            "tilt": 0,
+            "rate": 0.12
+          }
+        ]
+      },
+      "audio": {
+        "type": "audio",
+        "version": 1,
+        "enabled": true,
+        "params": {}
+      },
+      "lfo": {
+        "type": "lfo",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "rate1": 0.2,
+          "phase1": 0,
+          "gain1": 100,
+          "shape1": "sine",
+          "rate2": 0.73,
+          "phase2": 0,
+          "gain2": 100,
+          "shape2": "sine"
+        }
+      },
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "5773f705-069d-4d46-b8f6-e8d96127ead7",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": 80,
+              "saturation": 0.75,
+              "contrast": 1.45,
+              "brightness": -0.06
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "b707274a-e749-4f3d-b38a-99ea6970595e",
+            "type": "edge",
+            "enabled": true,
+            "params": {
+              "intensity": 2.4,
+              "radius": 2,
+              "mix": 0.5
+            },
+            "modulation": {}
+          },
+          {
+            "id": "108ce364-087c-4632-b6d0-cf7de029497f",
+            "type": "feedback",
+            "enabled": true,
+            "params": {
+              "amount": 0.6,
+              "decay": 0.88,
+              "zoom": 1.004,
+              "rotation": 0,
+              "shiftX": 0,
+              "shiftY": -0.006,
+              "hueStep": 0,
+              "addition": 0.4,
+              "black": 0,
+              "contrast": 1,
+              "saturation": 1,
+              "traceThreshold": 0,
+              "speed": 0.5,
+              "divider": 1
+            },
+            "modulation": {}
+          },
+          {
+            "id": "b514e5e7-b7ac-4074-9c68-c39ee77e6970",
+            "type": "analog",
+            "enabled": true,
+            "params": {
+              "jitter": 0.008,
+              "grain": 0.035,
+              "scanlines": 0.45,
+              "bandHeight": 8
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "kanalA": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1,
+          "contrast": 1,
+          "black": 0
+        }
+      },
+      "kanalB": {
+        "type": "procAmp",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "hue": 0,
+          "saturation": 1,
+          "contrast": 1,
+          "black": 0
+        }
+      },
+      "mikser": {
+        "type": "mikser",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "glitch": 15,
+          "scan": 34,
+          "crossfade": 68,
+          "blend": "fade",
+          "mask": "circle",
+          "invert": false,
+          "size": 0.62,
+          "softness": 0.035,
+          "x": 0,
+          "y": 0,
+          "stripes": 8,
+          "speed": 0.4
+        }
+      },
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0.85,
+          "gain": 1.04,
+          "zoom": 1.018,
+          "rotation": 0.65,
+          "shiftX": 0.002,
+          "shiftY": -0.004,
+          "hueStep": 2.3,
+          "black": -0.009,
+          "blur": 4.2,
+          "amount": 0,
+          "threshold": 0.4,
+          "softness": 0.04,
+          "resonance": 0.54,
+          "chroma1H": 0.24,
+          "burst": 2,
+          "rate": 0.16,
+          "hueDepth": 4,
+          "resonanceDepth": 0.24,
+          "returnTap": "mixer",
+          "eraseSource": 0,
+          "cvSource": "off",
+          "speed": 0.55,
+          "divider": 1
+        }
+      },
+      "profil": {
+        "type": "profilWyjscia",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "profile": "pal",
+          "lumaBlur": 1.2,
+          "chromaBlur": 4,
+          "chromaDelay": 1.8,
+          "leakage": 0.14,
+          "noise": 0.011,
+          "tracking": 0.001,
+          "scanlines": 0.14,
+          "black": 0.025,
+          "saturation": 0.86
+        }
+      },
+      "wyjscie": {
+        "type": "wyjscie",
+        "version": 1,
+        "enabled": true,
+        "params": {}
+      }
+    },
+    "tags": [
+      "fosfor",
+      "pętla",
+      "PAL"
+    ],
+    "notes": "Mikser „Spirala fosforu” i receptura „Fosfor CRT” na trasie Mikser → Glitcher."
+  }
+}

@@ -1,0 +1,36 @@
+{
+  "id": "loop-clean",
+  "name": "Czysty miks",
+  "scope": "loop",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "mixer",
+    "modules": {
+      "petla": {
+        "type": "petla",
+        "version": 1,
+        "enabled": true,
+        "params": {
+          "returnLevel": 0,
+          "gain": 0.98,
+          "zoom": 1.015,
+          "rotation": 0.6,
+          "shiftX": 0,
+          "shiftY": 0,
+          "hueStep": 2.8,
+          "black": 0,
+          "blur": 3.5,
+          "amount": 0,
+          "threshold": 0.4,
+          "softness": 0.04,
+          "resonance": 0,
+          "chroma1H": 0,
+          "burst": 0,
+          "eraseSource": 0
+        }
+      }
+    }
+  }
+}

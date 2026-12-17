@@ -1,0 +1,92 @@
+{
+  "id": "mosaic",
+  "name": "Mozaika cyfrowa",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "mosaic-rackA-0",
+            "type": "pixel",
+            "enabled": true,
+            "params": {
+              "columns": 52,
+              "rows": 29
+            },
+            "modulation": {}
+          },
+          {
+            "id": "mosaic-rackA-1",
+            "type": "poster",
+            "enabled": true,
+            "params": {
+              "levels": 6,
+              "solarization": 0,
+              "threshold": 0.5
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "mosaic-rackB-0",
+            "type": "mirror",
+            "enabled": true,
+            "params": {
+              "tilesX": 4,
+              "tilesY": 2,
+              "phaseX": 0.13,
+              "phaseY": 0
+            },
+            "modulation": {}
+          },
+          {
+            "id": "mosaic-rackB-1",
+            "type": "pixel",
+            "enabled": true,
+            "params": {
+              "columns": 88,
+              "rows": 50
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "mosaic-rackProgram-0",
+            "type": "color",
+            "enabled": true,
+            "params": {
+              "hue": 8,
+              "saturation": 1.7,
+              "contrast": 1.22,
+              "brightness": -0.035
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

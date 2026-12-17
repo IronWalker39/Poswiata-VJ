@@ -1,0 +1,302 @@
+﻿<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Poświata — mikser wideo</title>
+<link rel="stylesheet" href="style.css">
+<script src="graph.js" defer></script>
+<script src="engine.js" defer></script>
+<script src="lfo.js" defer></script>
+<script src="modulators.js" defer></script>
+<script src="loop-controls.js" defer></script>
+<script src="preset-library.js" defer></script>
+<script src="patch.js" defer></script>
+<script src="shapes.js" defer></script>
+<script src="analog.js" defer></script>
+<script src="mixer-random.js" defer></script>
+<script src="presets/fabryczne.js" defer></script>
+<script src="mixer-presets.js" defer></script>
+<script src="effect-keys.js" defer></script>
+<script src="modules.js" defer></script>
+<script src="scene.js" defer></script>
+<script src="media.js" defer></script>
+<script src="clip-controls.js" defer></script>
+<script src="library-view.js" defer></script>
+<script src="scene-bar.js" defer></script>
+<script src="module-chain.js" defer></script>
+<script src="audio-input.js" defer></script>
+<script src="audio-splitter.js" defer></script>
+<script src="modulation-drag.js" defer></script>
+<script src="mixer.js" defer></script>
+<script src="modulation-panel.js" defer></script>
+<script src="raster-settings.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="brand"><span class="logo" aria-hidden="true">▥</span><h1>POŚWIATA<span class="brand-slices" aria-hidden="true" data-text="POŚWIATA"></span></h1></div>
+  <section id="scene-bar" aria-label="Sceny" hidden>
+    <div class="scene-nav">
+      <button id="scene-prev" aria-label="Poprzednia scena">‹</button>
+      <button id="library-toggle" title="Biblioteka scen i presetów" aria-expanded="false" aria-controls="library"><span>Wybierz scenę</span> ▾</button>
+      <select id="scene-picker" aria-label="Scena" hidden>
+        <option value="">Wybierz scenę</option>
+        <optgroup id="scene-factory" label="Fabryczne"></optgroup>
+        <optgroup id="scene-user" label="Moje"></optgroup>
+      </select>
+      <button id="scene-next" aria-label="Następna scena">›</button>
+    </div>
+    <span id="scene-dirty">bez zapisu</span>
+    <div class="scene-actions">
+      <button id="scene-save">Zapisz</button>
+      <button id="scene-copy">Jako kopię</button>
+      <details id="scene-menu">
+        <summary aria-label="Opcje sceny" title="Nazwa, eksport i import">⋯</summary>
+        <div>
+          <label>Nazwa sceny<input id="scene-name" type="text" placeholder="Moja scena"></label>
+          <label>Tagi<input id="scene-tags" type="text" placeholder="np. bas, PAL"></label>
+          <button id="scene-rename">Zmień nazwę</button>
+          <button id="scene-delete" disabled>Usuń scenę</button>
+          <button id="scene-export">Eksportuj plik</button>
+          <button id="scene-load">Importuj plik</button>
+          <input id="scene-import" hidden type="file" accept=".json,application/json">
+        </div>
+      </details>
+    </div>
+    <div class="scene-locks" role="group" aria-label="Blokady przywołania">
+      <span>Blokady</span>
+      <label><input type="checkbox" id="scene-lock-fader">Fader</label>
+      <label><input type="checkbox" id="scene-lock-maska">Maska</label>
+      <label><input type="checkbox" id="scene-lock-tempo">Tempo</label>
+      <label><input type="checkbox" id="scene-lock-zrodla">Źródła</label>
+    </div>
+    <button id="scene-undo" disabled>Cofnij</button>
+  </section>
+  <div class="status"><i></i> MIKSER WIDEO</div>
+  <section id="library" hidden aria-label="Biblioteka">
+    <div class="library-tools">
+      <input id="library-query" type="search" aria-label="Szukaj w bibliotece" placeholder="Szukaj nazwy lub tagu…">
+      <select id="library-kind" aria-label="Moduł">
+        <option value="scene">Sceny</option><option value="mixer">Mikser</option>
+        <option value="glitcher">Glitcher</option><option value="all">Wszystkie typy</option>
+      </select>
+      <select id="library-sort" aria-label="Sortowanie">
+        <option value="catalog">Katalog</option><option value="name">Nazwa</option>
+        <option value="date">Data zmiany</option><option value="recent">Ostatnie użycie</option>
+      </select>
+      <button id="library-close" aria-label="Zamknij bibliotekę">×</button>
+    </div>
+    <div id="library-views">
+      <button data-view="all">Wszystkie</button><button data-view="stars">Ulubione</button>
+      <button data-view="factory">Fabryczne</button><button data-view="mine">Moje</button>
+      <button data-view="recent">Ostatnio używane</button><button data-view="trash">Kosz</button>
+    </div>
+    <div class="library-summary">
+      <span id="library-count"></span><button id="library-tag" hidden></button>
+      <button id="library-empty" hidden>Opróżnij kosz</button>
+    </div>
+    <div id="library-rows"></div>
+    <div class="library-tools">
+      <button id="library-export">Eksportuj wszystko</button>
+      <button id="library-import">Importuj kopię</button>
+      <input id="library-backup" type="file" accept=".json,application/json" hidden>
+      <button id="clips-load">Wczytaj klipy i obrazy</button>
+      <input id="clips-input" type="file" accept="video/*,image/*" multiple hidden>
+    </div>
+    <div id="clips-list"></div>
+    <div id="library-status" role="status"></div>
+  </section>
+  <div id="scene-notice" role="status"></div>
+  <div id="scene-missing"></div>
+</header>
+<section class="chain" aria-label="Tor modułów">
+<div class="chain-head">
+<h2>TOR</h2>
+<label id="route-label" hidden>Układ <select id="program-route"><option value="mixer">Mikser</option><option value="glitch">Glitcher</option><option value="serial">Szereg</option><option value="custom" disabled>Własny</option></select></label>
+</div>
+<div class="chain-map" id="chain-map">
+  <div class="chain-feeds"></div>
+  <div class="chain-bus"></div>
+  <span class="chain-end">Wyjście</span>
+</div>
+<template id="power-icon">
+  <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true">
+    <path d="M12 2v10 M6.5 5.5a9 9 0 1 0 11 0"/>
+  </svg>
+</template>
+</section>
+<main class="workspace">
+<div class="controls">
+<nav class="workspace-tabs" role="tablist" aria-label="Widok edycji" hidden>
+<button id="inputs-tab" type="button" role="tab" aria-selected="true" aria-controls="inputs-workspace">Wejścia</button>
+<button id="mixer-tab" type="button" role="tab" aria-selected="false" aria-controls="mixer-workspace" tabindex="-1">Mikser analogowy</button>
+<button id="glitch-tab" type="button" role="tab" aria-selected="false" aria-controls="glitch-workspace" tabindex="-1">Glitcher</button>
+</nav>
+<div id="inputs-workspace" role="tabpanel" aria-labelledby="inputs-tab">
+<div class="rack">
+<section class="panel source" data-channel="a"><h2><b>Źródło A</b></h2><canvas width="320" height="180" aria-label="Podgląd źródła A"></canvas><label>Źródło <select class="source-type"><option value="shapes">Kształty</option><option value="generator">Syntezator animowany</option><option value="file">Plik wideo</option><option value="image">Obraz</option><option value="camera">Kamera / grabber</option><option value="screen">Przechwycenie ekranu</option></select></label><div class="source-options"></div><p class="feedback" aria-live="polite"></p></section>
+<section class="panel source" data-channel="b"><h2><b>Źródło B</b></h2><canvas width="320" height="180" aria-label="Podgląd źródła B"></canvas><label>Źródło <select class="source-type"><option value="shapes">Kształty</option><option value="generator">Syntezator animowany</option><option value="file">Plik wideo</option><option value="image">Obraz</option><option value="camera">Kamera / grabber</option><option value="screen">Przechwycenie ekranu</option></select></label><div class="source-options"></div><p class="feedback" aria-live="polite"></p></section>
+</div>
+<section class="panel audio" aria-labelledby="audio-title">
+  <div class="audio-heading"><h2 id="audio-title">AUDIO</h2>
+    <label>Głośność <meter id="level" min="0" max="1" value="0"></meter></label>
+  </div>
+  <div class="audio-controls">
+    <label>Źródło <select id="audio-source">
+      <option value="input">Wejście audio</option><option value="system">Dźwięk systemu</option>
+      <option value="clipA">Klip A</option><option value="clipB">Klip B</option>
+    </select></label>
+    <span id="audio-status" role="status"></span>
+    <button id="audio-start">Włącz</button><button id="audio-stop" hidden>Wyłącz</button>
+    <label id="audio-monitor" hidden><input type="checkbox" id="audio-listen"> Odsłuch</label>
+  </div>
+  <label id="audio-devices">Urządzenie <select id="audio-device"><option value="">Domyślne wejście</option></select></label>
+  <p id="audio-feedback" class="feedback" aria-live="polite"></p>
+  <label class="input-gain">Wzmocnienie wejścia <input id="audio-gain" type="range" min="-24" max="24" step="0.5" value="0"><output id="audio-db" for="audio-gain"></output></label>
+  <div id="audio-chart" role="group" aria-label="Podział pasm częstotliwości" aria-describedby="audio-help">
+    <canvas aria-label="Widmo od 20 Hz do 20 kHz, od −72 do 0 dB"></canvas>
+    <div id="audio-tip" hidden></div>
+  </div>
+  <p id="audio-help">Przeciągnij granicę lub użyj ← → (z Shift o oktawę). Dwuklik przywraca ustawienie domyślne. Kolorowe linie pokazują poziomy pasm od 0 do 1.</p>
+  <div id="audio-bands"></div>
+</section>
+</div>
+<section class="panel mix">
+<h2>MIKSER</h2>
+<label id="blend-label">Tryb <select id="blend"><option value="fade">Przenikanie</option><option value="screen">Ekran</option><option value="multiply">Mnożenie</option><option value="difference">Różnica</option><option value="add">Dodawanie</option><option value="overlay">Nakładka</option><option value="lighten">Jaśniej</option><option value="darken">Ciemniej</option><option value="subtract">Odejmowanie</option></select></label>
+<label>Maska B <select id="mask"><option value="none">Pełny kadr</option><option value="circle">Koło</option><option value="diamond">Romb</option><option value="bars">Pasy</option><option value="luma">Klucz luminancji</option><option value="wipe">Wipe</option><option value="chroma">Klucz zieleni</option><option value="shape-a">Wipe z kształtów A</option><option value="shape-b">Wipe z kształtów B</option></select></label>
+<div id="mask-controls" hidden></div>
+<label for="crossfade">Crossfader <output id="mix-value">45%</output></label>
+<div class="fader"><b>A</b><input type="range" id="crossfade" min="0" max="100" value="45"><b>B</b></div>
+<div id="fallback-controls"><label>Glitch <input id="glitch" type="range" min="0" max="100" value="15"></label>
+<label>Linie skanowania <input id="scan" type="range" min="0" max="100" value="34"></label></div>
+</section>
+<div id="mixer-workspace" role="tabpanel" aria-labelledby="mixer-tab" hidden>
+<section class="panel analog-desk" id="analog-desk" hidden aria-labelledby="analog-title">
+<div class="patch-head"><h2 id="analog-title">Presety Miksera</h2>
+<div class="patch-tools">
+<select id="mixer-preset" aria-label="Preset miksera"><option value="">Wybierz preset miksera…</option><optgroup id="mixer-factory" label="Fabryczne"></optgroup><optgroup id="loop-factory" label="Tylko pętla"></optgroup><optgroup id="mixer-saved" label="Moje presety" hidden></optgroup></select>
+<label>Nazwa <input id="mixer-name" type="text" placeholder="Nazwa miksu"></label>
+<label>Tagi <input id="mixer-tags" type="text" placeholder="np. bas, PAL"></label>
+<button id="mixer-delete" type="button" disabled>Usuń preset</button>
+<button id="mixer-rename" type="button">Zmień nazwę</button><button id="mixer-copy" type="button">Zapisz kopię</button>
+<button id="mixer-save" type="button">Zapisz preset</button>
+<button id="mixer-export" type="button">Eksportuj</button>
+<label class="import">Importuj <input type="file" id="mixer-import" accept=".json,application/json" aria-label="Importuj preset miksera"></label>
+</div>
+</div>
+<fieldset class="mixer-variations"><legend>Wariacje miksera</legend>
+<div class="patch-tools"><button id="mixer-random" type="button">Losuj</button>
+<button id="mixer-mutate" type="button">Mutuj</button><button id="mixer-undo" type="button" disabled>Cofnij</button>
+<label>Ziarno <input id="mixer-seed" type="number" min="0" max="4294967295" step="1" value="1"></label>
+<label><input id="mixer-fixed-seed" type="checkbox"> Stałe ziarno</label></div>
+<div class="patch-tools"><span>Blokady</span><label><input id="lock-fader" type="checkbox" checked> Fader</label>
+<label><input id="lock-mask" type="checkbox" checked> Maska</label><label><input id="lock-tempo" type="checkbox" checked> Tempo</label></div>
+</fieldset>
+<div id="analog-sections"></div>
+<div class="analog-actions">
+<button id="analog-seed" type="button">Impuls do pętli</button>
+<button id="analog-wipe" type="button">Wytnij z pętli</button>
+<button id="analog-clear" type="button">Wyczyść pętlę</button>
+</div>
+<p id="analog-feedback" class="feedback" aria-live="polite"></p>
+</section>
+</div>
+<div id="glitch-workspace" role="tabpanel" aria-labelledby="glitch-tab" hidden>
+<section class="panel patch" id="patch" hidden aria-labelledby="patch-title">
+<div class="patch-head"><h2 id="patch-title">ŁAŃCUCHY EFEKTÓW</h2><div class="patch-tools">
+<select id="preset" aria-label="Preset efektów">
+<option value="">Wybierz preset…</option>
+<option value="clean">Czysty miks</option>
+<optgroup label="Analogowe">
+<option value="enhancer">Rezonans enhancera</option>
+<option value="raster">Interferencja z rastrem PAL</option>
+<option value="tape">Taśma VHS</option>
+<option value="phosphor">Fosfor CRT</option>
+<option value="photocopy">Kserokopia</option>
+<option value="glow">Kolorowe echo krawędzi</option>
+<option value="tracking">Rozjechany tracking</option>
+<option value="colorCarrier">Tęcza z luminancji</option>
+<option value="folded">Przester z zawijaniem</option>
+<option value="television">Stary monitor TV</option>
+</optgroup>
+<optgroup label="Kolor i geometria">
+<option value="prism">Pryzmat</option>
+<option value="acid">Kwasowa paleta · LFO</option>
+<option value="mosaic">Mozaika cyfrowa</option>
+<option value="liquid">Płynne szkło · LFO</option>
+<option value="paper">Papierowe wycinanki · LFO</option>
+<option value="cutout">Kolorowa sylweta · LFO</option>
+</optgroup>
+<optgroup label="Sprzężenie i audio">
+<option value="echo">Wir sprzężenia</option>
+<option value="comet">Ogon komety · LFO</option>
+<option value="bass">Puls basu · audio</option>
+<option value="spectrum">Spektrum · audio</option>
+<option value="afterglow">Smugi luminancji</option>
+<option value="scanBass">Raster na basie · audio</option>
+<option value="drift">Powolny dryf sygnału</option>
+</optgroup>
+<optgroup label="Miksery i mody sprzętowe">
+<option value="mx12">MX12 · patch RAM na B</option>
+<option value="v4">V‑4 · bufory A/B</option>
+<option value="dsk50">MX50 · LogoMotion DSK</option>
+<option value="ave5">AVE5 · wipe z LFO i basem</option>
+<option value="loopProc">Proc amp w pętli</option>
+<option value="mx1">MX‑1 · podział i chroma key</option>
+</optgroup>
+<optgroup id="saved-presets" label="Moje presety" hidden></optgroup>
+</select>
+<label>Nazwa <input id="glitch-name" type="text" placeholder="Nazwa patcha"></label>
+<label>Tagi <input id="glitch-tags" type="text" placeholder="np. bas, PAL"></label>
+<button id="glitch-delete" type="button" disabled>Usuń preset</button>
+<button id="glitch-rename" type="button">Zmień nazwę</button><button id="glitch-copy" type="button">Zapisz kopię</button>
+<button id="save-local-preset" type="button">Zapisz preset</button>
+<button id="save-patch" type="button">Eksportuj</button>
+<label class="import">Importuj <input type="file" id="load-patch" accept=".json,application/json" aria-label="Importuj ustawienia efektów"></label>
+<button id="clear-feedback" type="button">Wyczyść feedback</button>
+</div></div>
+<fieldset class="mixer-variations"><legend>Wariacje Glitchera</legend>
+<div class="patch-tools"><button id="randomize" type="button">Losuj</button><button id="mutate-glitch" type="button">Mutuj</button>
+<button id="undo-random" type="button" disabled>Cofnij</button>
+<label>Ziarno <input id="glitch-seed" type="number" min="0" max="4294967295" step="1" value="1"></label>
+<label><input id="glitch-fixed" type="checkbox"> Stałe ziarno</label></div>
+<div class="patch-tools"><span>Blokady</span>
+<label><input id="lock-A" type="checkbox"> A</label><label><input id="lock-B" type="checkbox"> B</label>
+<label><input id="lock-Program" type="checkbox"> Program</label>
+<label title="Losuj zachowuje efekty, ich kolejność i bypass, a losuje tylko wartości"><input id="lock-chain" type="checkbox"> Zablokuj łańcuch efektów</label>
+<label title="Chroni przypisania modulacji przy Mutuj i przy Losuj z zablokowanym łańcuchem"><input id="lock-mod" type="checkbox" checked> Modulacja</label>
+<label title="Chroni prędkość i dzielnik feedbacku przy Mutuj i przy Losuj z zablokowanym łańcuchem"><input id="lock-fx-tempo" type="checkbox" checked> Tempo feedbacku</label></div></fieldset>
+<p class="feedback" id="patch-feedback" aria-live="polite"></p>
+<div id="lanes"></div>
+</section>
+</div>
+<p id="engine-feedback" class="feedback" role="status"></p>
+</div>
+<section class="monitor" aria-labelledby="program">
+<div class="bar"><h2 id="program">WYJŚCIE</h2><span class="bar-info"><span id="chain-clock"></span><span id="raster-meter" hidden></span></span></div>
+<p id="overload" class="feedback" role="status" hidden>Przeciążenie · pomijanie pól</p>
+<canvas id="gpu" class="program-canvas" width="960" height="540" aria-label="Podgląd miksu wideo" hidden></canvas>
+<canvas id="output" class="program-canvas" width="960" height="540" aria-label="Podgląd miksu wideo"></canvas>
+<div class="bar footer"><div class="monitor-actions"><button id="popout" type="button">Osobne okno ↗</button><button id="fullscreen" type="button">Pełny ekran</button></div></div>
+<details id="signal-panel" class="signal-panel" hidden>
+<summary>Tor wyjściowy</summary>
+<label>Profil <select id="signal-profile"><option value="digital">Cyfrowy</option><option value="pal" selected>Kompozyt PAL</option><option value="ntsc">Kompozyt NTSC</option><option value="vhs">Taśma VHS</option></select></label>
+<div id="raster-settings" class="raster-settings" hidden>
+<div class="raster-row" role="group" aria-labelledby="raster-label"><span id="raster-label">Raster</span><span class="raster-choice"><button type="button" data-mode="sd" aria-pressed="true">SD · 960 × 540</button><button type="button" data-mode="native" aria-pressed="false">Pełny</button></span></div>
+<div id="raster-filter-row" class="raster-row" role="group" aria-labelledby="raster-filter-label"><span id="raster-filter-label">Skalowanie</span><span class="raster-choice"><button type="button" data-filter="soft" aria-pressed="true">Miękko</button><button type="button" data-filter="pixels" aria-pressed="false">Piksele</button></span></div>
+<div id="raster-size-row" class="raster-row" role="group" aria-labelledby="raster-size-label" hidden><span id="raster-size-label">Rozdzielczość</span><span class="raster-choice"><button type="button" data-size="720p" aria-pressed="false">1280 × 720</button><button type="button" data-size="1080p" aria-pressed="true">1920 × 1080</button><button type="button" data-size="1440p" aria-pressed="false">2560 × 1440</button><button type="button" data-size="2160p" aria-pressed="false">3840 × 2160</button></span></div>
+<p id="raster-size-note" hidden></p>
+<p id="raster-status" role="status"></p>
+</div>
+<div id="signal-controls"></div>
+</details>
+<details id="modulation-panel" class="modulation-panel" hidden>
+<summary><span>Modulatory</span><span id="modulation-minis" class="mod-minis"></span></summary>
+<div id="modulation-body"></div>
+</details>
+<p id="output-feedback" class="feedback" role="status"></p>
+</section>
+</main>
+</body>
+</html>

@@ -1,0 +1,95 @@
+{
+  "id": "v4",
+  "name": "V‑4 · bufory A/B",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "v4-rackA-0",
+            "type": "ram",
+            "enabled": true,
+            "params": {
+              "mix": 0.7,
+              "coverage": 0.23,
+              "addressXor": 36,
+              "lumaXor": 0,
+              "cbXor": 32,
+              "crXor": 0,
+              "blockSize": 15,
+              "writeRate": 25,
+              "freeze": 0,
+              "randomRate": 4
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "v4-rackB-0",
+            "type": "ram",
+            "enabled": true,
+            "params": {
+              "mix": 0.9,
+              "coverage": 0.65,
+              "addressXor": 4096,
+              "lumaXor": 40,
+              "cbXor": 0,
+              "crXor": 72,
+              "blockSize": 32,
+              "writeRate": 9,
+              "freeze": 0,
+              "randomRate": 3
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "v4-rackProgram-0",
+            "type": "feedback",
+            "enabled": true,
+            "params": {
+              "amount": 0.62,
+              "decay": 0.97,
+              "zoom": 1.008,
+              "rotation": -0.4,
+              "shiftX": 0,
+              "shiftY": 0.003,
+              "hueStep": 1.5,
+              "addition": 0.35,
+              "black": 0,
+              "contrast": 1,
+              "saturation": 1,
+              "traceThreshold": 0.12,
+              "speed": 0.45,
+              "divider": 1
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

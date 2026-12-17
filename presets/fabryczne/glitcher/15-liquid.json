@@ -1,0 +1,87 @@
+{
+  "id": "liquid",
+  "name": "Płynne szkło · LFO",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "liquid-rackA-0",
+            "type": "wave",
+            "enabled": true,
+            "params": {
+              "waveX": 0.055,
+              "waveY": 0.061,
+              "frequency": 4,
+              "speed": 1.1
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "liquid-rackB-0",
+            "type": "kaleido",
+            "enabled": true,
+            "params": {
+              "segments": 5,
+              "phase": 35,
+              "zoom": 0.9
+            },
+            "modulation": {}
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "liquid-rackProgram-0",
+            "type": "displace",
+            "enabled": true,
+            "params": {
+              "shiftX": 0.04,
+              "shiftY": -0.03,
+              "source": 1
+            },
+            "modulation": {
+              "shiftX": {
+                "source": "lfo.lfo2",
+                "depth": 0.1
+              }
+            }
+          },
+          {
+            "id": "liquid-rackProgram-1",
+            "type": "blur",
+            "enabled": true,
+            "params": {
+              "radius": 8,
+              "angle": 28,
+              "mix": 0.4
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

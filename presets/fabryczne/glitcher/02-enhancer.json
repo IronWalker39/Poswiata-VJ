@@ -1,0 +1,52 @@
+{
+  "id": "enhancer",
+  "name": "Rezonans enhancera",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "enhancer-rackProgram-0",
+            "type": "enhancer",
+            "enabled": true,
+            "params": {
+              "gain": 1.32,
+              "black": -0.035,
+              "resonance": 0.68,
+              "spacing": 4.5,
+              "fold": 0.18,
+              "threshold": 0.86,
+              "leakage": 0.42,
+              "mix": 0.9,
+              "invert": 0
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

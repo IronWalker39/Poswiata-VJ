@@ -1,0 +1,68 @@
+{
+  "id": "glow",
+  "name": "Kolorowe echo krawędzi",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "glow-rackProgram-0",
+            "type": "enhancer",
+            "enabled": true,
+            "params": {
+              "gain": 1.12,
+              "black": -0.025,
+              "resonance": 0.81,
+              "spacing": 3.2,
+              "fold": 0,
+              "threshold": 0.9,
+              "leakage": 0.8,
+              "mix": 0.77,
+              "invert": 0
+            },
+            "modulation": {}
+          },
+          {
+            "id": "glow-rackProgram-1",
+            "type": "composite",
+            "enabled": true,
+            "params": {
+              "syncError": 0.009,
+              "verticalShift": 0,
+              "burstPhase": 8,
+              "chromaDelay": 8,
+              "saturation": 1.22,
+              "syncRecovery": 0.94,
+              "leakage": 0.38,
+              "speed": 6
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}

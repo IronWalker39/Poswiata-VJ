@@ -1,0 +1,72 @@
+{
+  "id": "dsk50",
+  "name": "MX50 · LogoMotion DSK",
+  "scope": "glitcher",
+  "payload": {
+    "format": "poswiata-scene",
+    "version": 3,
+    "scope": "partial",
+    "panel": "glitcher",
+    "modules": {
+      "rackA": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": []
+      },
+      "rackB": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "dsk50-rackB-0",
+            "type": "transform",
+            "enabled": true,
+            "params": {
+              "zoom": 1.12,
+              "rotation": 0,
+              "x": 0,
+              "y": 0
+            },
+            "modulation": {
+              "x": {
+                "source": "lfo.lfo1",
+                "depth": 0.12
+              }
+            }
+          }
+        ]
+      },
+      "rackProgram": {
+        "type": "glitcherRack",
+        "version": 1,
+        "enabled": true,
+        "params": {},
+        "effects": [
+          {
+            "id": "dsk50-rackProgram-0",
+            "type": "keyer",
+            "enabled": true,
+            "params": {
+              "level": 1,
+              "threshold": 0.33,
+              "softness": 0.045,
+              "invert": 0,
+              "source": 1,
+              "fill": 2,
+              "hue": 78,
+              "saturation": 0.85,
+              "brightness": 0.95,
+              "mode": 0,
+              "keyHue": 120
+            },
+            "modulation": {}
+          }
+        ]
+      }
+    }
+  }
+}
